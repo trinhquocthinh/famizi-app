@@ -1,3 +1,14 @@
-import { HEALTH_PATH } from "@src/health.js";
+import { createApiServer } from "@src/server.js";
 
-export const API_HEALTH_PATH = HEALTH_PATH;
+const DEFAULT_PORT = 3000;
+const port = Number(process.env.PORT ?? DEFAULT_PORT);
+
+const server = createApiServer();
+server.listen(port);
+
+// Tắt êm khi nhận SIGTERM từ container runtime
+process.on("SIGTERM", () => {
+  server.close(() => {
+    process.exit(0);
+  });
+});
