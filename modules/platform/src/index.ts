@@ -1,1 +1,1 @@
-export const PLATFORM_MODULE = '@famizi/platform';
+export const PLATFORM_MODULE = "@famizi/platform";

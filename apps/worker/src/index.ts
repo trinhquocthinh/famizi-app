@@ -1,1 +1,1 @@
-export const WORKER_NAME = '@famizi/worker';
+export const WORKER_NAME = "@famizi/worker";

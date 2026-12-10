@@ -1,1 +1,1 @@
-export const HEALTH_PATH = '/api/health';
+export const HEALTH_PATH = "/api/health";

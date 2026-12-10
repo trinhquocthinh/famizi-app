@@ -1,1 +1,1 @@
-export const REMINDERS_MODULE = '@famizi/reminders';
+export const REMINDERS_MODULE = "@famizi/reminders";

@@ -1,1 +1,1 @@
-export const APP_WEB_NAME = '@famizi/app-web';
+export const APP_WEB_NAME = "@famizi/app-web";
