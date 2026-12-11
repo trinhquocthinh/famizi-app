@@ -15,7 +15,7 @@ trap cleanup EXIT
 
 postgres_password="$(openssl rand -hex 24)"
 docker run --detach --name "$container_name" \
-  --env "POSTGRES_PASSWORD=$postgres_password" postgres:16-alpine >/dev/null
+  --env "POSTGRES_PASSWORD=$postgres_password" postgres:16-alpine@sha256:38fc304aa5b136f221507ef048367b45c83eb46f171b72bb944de128966a79d6 >/dev/null
 container_started=true
 unset postgres_password
 

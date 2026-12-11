@@ -1,6 +1,34 @@
+import { request } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it } from "vitest";
 import { createApiServer } from "@src/server.js";
+
+// Gửi nguyên request-target để tránh fetch chuẩn hoá URL
+const requestInvalidTarget = (baseUrl: string) => {
+  return new Promise<{
+    status: number | undefined;
+    contentType: string | undefined;
+    body: string;
+  }>((resolve, reject) => {
+    const req = request(baseUrl, { path: "//a:99999/x" }, (res) => {
+      let body = "";
+      res.setEncoding("utf8");
+      res.on("data", (chunk: string) => {
+        body += chunk;
+      });
+      res.on("end", () => {
+        resolve({
+          status: res.statusCode,
+          contentType: res.headers["content-type"],
+          body,
+        });
+      });
+      res.on("error", reject);
+    });
+    req.on("error", reject);
+    req.end();
+  });
+};
 
 describe("createApiServer", () => {
   const servers: Array<ReturnType<typeof createApiServer>> = [];
@@ -39,6 +67,19 @@ describe("createApiServer", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("content-type")).toContain("application/json");
     expect(await response.json()).toEqual({ status: "ok" });
+  });
+
+  it("trả 400 JSON cho request-target lỗi và tiếp tục phục vụ health", async () => {
+    const baseUrl = await startTestServer();
+    const response = await requestInvalidTarget(baseUrl);
+
+    expect(response.status).toBe(400);
+    expect(response.contentType).toBe("application/json; charset=utf-8");
+    expect(JSON.parse(response.body)).toEqual({ error: "BAD_REQUEST" });
+
+    const health = await fetch(`${baseUrl}/api/health`);
+    expect(health.status).toBe(200);
+    expect(await health.json()).toEqual({ status: "ok" });
   });
 
   it("trả 404 JSON cho đường dẫn khác", async () => {
