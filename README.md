@@ -4,10 +4,10 @@
 
 ## Nhánh
 
-| Nhánh | Vai trò |
-|---|---|
-| `main` | phát triển |
-| `sit` | push → CI → build image → deploy SIT `https://famizi-sit.toniboy.io.vn` |
+| Nhánh  | Vai trò                                                                                  |
+| ------ | ---------------------------------------------------------------------------------------- |
+| `main` | phát triển                                                                               |
+| `sit`  | push → CI → build image → deploy SIT `https://famizi-sit.toniboy.io.vn`                  |
 | `prod` | chỉ chủ dự án merge; production `https://app.famizi.vn` đi qua `homelab-project promote` |
 
 Cấu hình deploy, biến môi trường và secret nằm ở repo private `homelab-cluster` (`projects/famizi/`), không nằm trong repo này.

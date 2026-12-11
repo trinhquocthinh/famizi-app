@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./apps/api" },
+    { "path": "./apps/worker" },
+    { "path": "./apps/app-web" },
+    { "path": "./modules/platform" },
+    { "path": "./modules/reminders" },
+    { "path": "./packages/contracts" },
+    { "path": "./packages/product-facts" },
+    { "path": "./packages/ui" }
+  ]
+}

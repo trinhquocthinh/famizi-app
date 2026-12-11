@@ -1,0 +1,10 @@
+# Loại thư mục cài đặt, VCS, kết quả build và tệp tạm macOS trên ổ exFAT
+node_modules
+**/node_modules
+.git
+**/dist
+coverage
+._*
+**/._*
+**/*.tsbuildinfo
+.husky
